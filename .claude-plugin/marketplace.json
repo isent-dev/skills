@@ -1,0 +1,20 @@
+{
+  "name": "isent",
+  "description": "Official isent email, inbound webhook, and hosted MCP agent skills.",
+  "owner": {
+    "name": "isent",
+    "url": "https://isent.dev"
+  },
+  "plugins": [
+    {
+      "name": "isent",
+      "description": "Official isent email, inbound webhook, and hosted MCP agent skills.",
+      "source": "./",
+      "skills": [
+        "./skills/isent",
+        "./skills/isent-inbound",
+        "./skills/isent-mcp"
+      ]
+    }
+  ]
+}
