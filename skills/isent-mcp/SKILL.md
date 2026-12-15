@@ -19,6 +19,8 @@ Use this skill when connecting an AI agent or IDE to isent over Model Context Pr
 - Default enabled tool groups: reads + `send`.
 - Available opt-in groups: `send`, `emails`, `domains`, `contacts`, `templates`, `broadcasts`, `webhooks`, `api_keys`, `suppressions` (or `all`).
 - Enable additional groups with query `?enable=domains,webhooks` or header `isent-mcp-enable: domains,webhooks`.
+- For hosted incoming mail, use workspace sign-in with the required grant for `received_emails_list` and `received_emails_get`. Hosted API-key sessions exclude incoming mail.
+- For local isent-mcp, opt in with `--enable receiving` and a live full-access key. Use the CLI or REST to download attachment bytes.
 - Restrict to read-only inspection with `?read_only=1` (overrides `enable`).
 - Destructive tools (`DELETE`, cancel, rotate-secret) are off unless `?allow_destructive=1` is explicitly passed.
 - Using a `sending_access` API key limits the server to sending tools only.

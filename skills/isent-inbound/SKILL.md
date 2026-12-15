@@ -19,6 +19,8 @@ Use this skill when setting up inbound email receiving, `email.received` webhook
    - Verify `webhook-id`, `webhook-timestamp`, and `webhook-signature` (see [references/webhook-verification.md](references/webhook-verification.md)).
    - Persist `webhook-id` with a unique constraint so redeliveries are idempotent.
    - Return HTTP `200` promptly and perform heavy work asynchronously.
-4. When replying to an inbound message via `POST /v1/emails`, pass `headers: { "In-Reply-To": messageId, "References": referencesChain }` so email clients thread the conversation accurately.
+4. Deduplicate processing by `data.email_id`. With a live full-access key, fetch the retained message from `GET /v1/received-emails/{id}` using that ID. Download individual files with `GET /v1/received-emails/{id}/attachments/{attachment_id}`.
+5. Use the original RFC Message-ID from `data.message_id` for threading when present. Keep the isent record ID separate.
+6. When replying to an inbound message via `POST /v1/emails`, pass `headers: { "In-Reply-To": messageId, "References": referencesChain }` so email clients thread the conversation accurately.
 
 Full docs: https://docs.isent.dev/sending/inbound and https://docs.isent.dev/security/webhooks
