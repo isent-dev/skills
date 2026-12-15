@@ -13,7 +13,8 @@
       "skills": [
         "./skills/isent",
         "./skills/isent-inbound",
-        "./skills/isent-mcp"
+        "./skills/isent-mcp",
+        "./skills/isent-cli"
       ]
     }
   ]

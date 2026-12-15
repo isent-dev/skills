@@ -21,4 +21,4 @@ Use this skill when setting up inbound email receiving, `email.received` webhook
    - Return HTTP `200` promptly and perform heavy work asynchronously.
 4. When replying to an inbound message via `POST /v1/emails`, pass `headers: { "In-Reply-To": messageId, "References": referencesChain }` so email clients thread the conversation accurately.
 
-Full docs: https://isent.dev/docs/inbound and https://isent.dev/docs/webhooks
+Full docs: https://docs.isent.dev/sending/inbound and https://docs.isent.dev/security/webhooks

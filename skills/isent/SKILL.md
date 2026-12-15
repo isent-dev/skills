@@ -14,7 +14,7 @@ Use this skill whenever a project sends email, verifies domains, manages contact
 ## Golden rules
 1. **Server-side only**: Read `ISENT_API_KEY` from server environment variables. Never commit secrets or bundle keys into client code.
 2. **Least-privilege keys**: Use a `sending_access` key (optionally restricted to one domain) when an app only sends mail; reserve `full_access` for domain/webhook/contact management.
-3. **Exact contract**: Always check https://isent.dev/docs/llms.txt or [references/api.md](references/api.md) instead of guessing payload fields.
+3. **Exact contract**: Always check https://docs.isent.dev/llms.txt or [references/api.md](references/api.md) instead of guessing payload fields.
 4. **Idempotency**: Pass a stable `Idempotency-Key` header on `POST /v1/emails`, `POST /v1/emails/batch`, and `POST /v1/events` so retries never duplicate email.
 5. **Safe retries**: For raw HTTP calls, retry only `GET` requests or `POST` requests carrying an `Idempotency-Key`, and only on `429` (`rate_limit_exceeded`, obeying `retry-after`) or `5xx` (except `501`) — never other `4xx` responses or `monthly_quota_exceeded`. Official isent SDKs already retry automatically; do not wrap SDK calls in an extra retry loop.
 
