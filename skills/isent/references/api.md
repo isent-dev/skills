@@ -13,10 +13,15 @@
 | `POST /emails/batch` | Send up to 100 emails in one request | `sending_access` or `full_access` |
 | `GET /emails/{id}` | Retrieve delivery status and events | `full_access` |
 | `POST /emails/{id}/cancel` | Cancel a scheduled email | `full_access` |
+| `POST /sandbox/emails` | Preview a message and sample event without delivery | Test key without a domain restriction |
+| `GET /received-emails` and `GET /received-emails/{id}` | List and read retained mail | Live `full_access` |
+| `GET /received-emails/{id}/attachments/{attachment_id}` | Download binary content | Live `full_access` |
 | `POST /domains` | Add a sending/receiving domain and get DNS records | `full_access` |
 | `POST /domains/{id}/verify` | Trigger DNS verification | `full_access` |
 | `POST /events` | Emit a custom automation trigger event | `full_access` |
 | `GET /webhooks` / `POST /webhooks` | Manage outbound webhook endpoints | `full_access` |
+
+For a single send, set an inline attachment’s `content_id` to a unique value such as `logo` and reference `cid:logo` in HTML. Omit the ID for regular files. Batch sends exclude attachments.
 
 ## Error handling & retries
 
