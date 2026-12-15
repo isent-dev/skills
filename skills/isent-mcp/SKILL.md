@@ -41,4 +41,4 @@ Use `?read_only=1` for day-to-day debugging and inspection; drop `?read_only=1` 
 }
 ```
 
-Full MCP docs: https://isent.dev/docs/mcp
+Full MCP docs: https://docs.isent.dev/tools/mcp
